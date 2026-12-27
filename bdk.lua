@@ -1,13 +1,3 @@
---!nocheck
--- Bed Duels suite on Rayfield Gen2: Killaura, Projectile aim, Bed breaker.
--- Game calls come from the user's decompiles of BuildClient, RangedClient and AdminClient plus the Building dump.
---   Killaura:   Swing:FireServer(); Attack:FireServer(victim, Building.beat(prev, cooldown, now, dt))
---               victim filter copied from BuildClient.findVictim (aimOff vs rad(Combat.TrackingAngle))
---               reach rule: Combat.Reach normally, Reach + CursorReachBonus when the cursor is on the target
---   ProjAim:    wraps AimKit.cursor, which RangedClient.aimPoints() calls
---   BedBreaker: opens a line of sight with HitBlock:FireServer(slot, cell), then HitBed:FireServer(slot, bed)
--- Config is saved to a JSON file, and the script re-queues itself with queue_on_teleport.
-
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -22,7 +12,7 @@ local LOBBY_PLACE_ID = 125774468852309 -- from AdminClient: any other PlaceId is
 local Persist = {
     ConfigFile = "BedDuelsSuite.json",
     SourceFile = "BedDuelsSuite.lua", -- save this script in the executor's workspace folder under this name
-    SourceUrl = "https://raw.githubusercontent.com/h4llstar/bdK/refs/heads/main/bdK.lua",                  -- or a raw URL to the script; takes priority over SourceFile. UNSET.
+    SourceUrl = "https://raw.githubusercontent.com/larpsent/bdk/refs/heads/main/bdk.lua",                  -- or a raw URL to the script; takes priority over SourceFile. UNSET.
     AutoQueue = true,
     Saved = nil,
 }
